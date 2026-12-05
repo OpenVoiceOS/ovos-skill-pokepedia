@@ -1,0 +1,17 @@
+# Udelukkede værdier for {pokemon}-slottet (OVOS-INTENT-2 §4.3).
+#
+# Pronomenformuleringerne har en søskendelinje med slot, der ellers ville
+# sluge pronomenet ("hvad udvikler den sig til" -> pokemon="den"). Når
+# pronomenet er udelukket, bliver slottet tomt, og opfølgningen bruger
+# Pokémonen fra forrige tur.
+den
+dens
+det
+dets
+denne
+dette
+den der
+det der
+dem
+de
+disse
