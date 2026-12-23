@@ -62,7 +62,7 @@ class TestEnIntentRouting(IntentRoutingMixin, TestCase):
                             [m.msg_type for m in first])
         session = session_after(first, session)
         self.assertEqual(
-            (session.intent_context or {}).get("prev_pokemon", {}).get("value"),
+            (session.intent_context or {}).get(f"{SKILL_ID}:prev_pokemon", {}).get("value"),
             "pikachu",
             f"turn 1 left no prev_pokemon on the session: {session.intent_context!r}")
 

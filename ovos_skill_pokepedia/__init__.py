@@ -24,13 +24,14 @@ from .api_client import (
     get_type_advantage,
 )
 
-# OVOS-CONTEXT-1 shared-scope key holding the last Pokémon successfully
-# looked up, so a follow-up ("what about its moves?") can resolve without
-# repeating the name. This lives on the SESSION (SessionManager.get(message)
-# .intent_context), never on the skill instance: the skill is a single
-# shared object serving every device/session, so a `self._prev_pokemon`
-# attribute would leak one session's last-looked-up Pokémon into every
-# other concurrent session's follow-up query.
+# OVOS-CONTEXT-1 private key (§3, stored as `<skill_id>:prev_pokemon`)
+# holding the last Pokémon successfully looked up, so a follow-up ("what
+# about its moves?") can resolve without repeating the name. This lives on
+# the SESSION (SessionManager.get(message).intent_context), never on the
+# skill instance: the skill is a single shared object serving every
+# device/session, so a `self._prev_pokemon` attribute would leak one
+# session's last-looked-up Pokémon into every other concurrent session's
+# follow-up query.
 PREV_POKEMON_CONTEXT = "prev_pokemon"
 NAMES_DIR = Path(__file__).parent / "data" / "pokemon_names"
 
@@ -129,7 +130,7 @@ class PokemonSkill(OVOSSkill):
         name, via the session-scoped ``prev_pokemon`` intent context."""
         session = SessionManager.get(message)
         session.set_intent_context(PREV_POKEMON_CONTEXT, name,
-                                    scope="shared", turns_remaining=3)
+                                    owner_id=self.skill_id, turns_remaining=3)
 
     def _pokemon_from_message(self, message) -> Optional[str]:
         """Return the ``pokemon`` slot from the message, falling back to
@@ -144,7 +145,7 @@ class PokemonSkill(OVOSSkill):
         if slot:
             return slot
         session = SessionManager.get(message)
-        entry = (session.intent_context or {}).get(PREV_POKEMON_CONTEXT)
+        entry = (session.intent_context or {}).get(f"{self.skill_id}:{PREV_POKEMON_CONTEXT}")
         if isinstance(entry, dict) and entry.get("value"):
             return entry["value"]
         return None

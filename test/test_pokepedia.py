@@ -377,6 +377,7 @@ class TestEvolutionIntentAndContextFallback:
         from ovos_skill_pokepedia import PokemonSkill
 
         class Harness:
+            skill_id = "ovos-skill-pokepedia.openvoiceos"
             _name_table = PokemonSkill._name_table
             _load_name_aliases = PokemonSkill._load_name_aliases
             _resolve_pokemon_name = PokemonSkill._resolve_pokemon_name
@@ -462,7 +463,7 @@ class TestEvolutionIntentAndContextFallback:
         assert skill.spoken == [
             ("evolution", {"pokemon": "Charmander", "evolution": "Charmeleon"})
         ]
-        entry = session["intent_context"].get("prev_pokemon")
+        entry = session["intent_context"].get("ovos-skill-pokepedia.openvoiceos:prev_pokemon")
         assert entry == {"value": "charmander", "turns_remaining": 3}
 
     def test_evolution_speaks_final_stage_dialog(self):
@@ -521,7 +522,7 @@ class TestEvolutionIntentAndContextFallback:
         assert skill.spoken == [
             ("moves", {"pokemon_name": "Bulbasaur", "moves": "Vine Whip"})
         ]
-        assert session["intent_context"].get("prev_pokemon") == {
+        assert session["intent_context"].get("ovos-skill-pokepedia.openvoiceos:prev_pokemon") == {
             "value": "bulbasaur", "turns_remaining": 3,
         }
 
