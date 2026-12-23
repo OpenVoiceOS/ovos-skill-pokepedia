@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/1.9.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/1.9.0a1...1.9.1a1)
+
+**Merged pull requests:**
+
+- fix: keep the last Pokémon of a follow-up in a private context entry [\#85](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/85) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#83](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/83) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): add evolution intent, dialogs and pronoun blacklist [\#82](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/82) ([andlo](https://github.com/andlo))
+
 ## [1.9.0a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/1.9.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/1.8.3a1...1.9.0a1)
