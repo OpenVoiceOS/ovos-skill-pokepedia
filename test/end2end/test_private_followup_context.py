@@ -70,7 +70,8 @@ def test_the_answer_leaves_a_private_string_entry(minicroft):
 def test_a_shared_entry_of_another_skill_is_not_the_state(minicroft):
     session = _session("foreign-shared-entry")
     session.set_intent_context(KEY, "charmander", scope="shared", turns_remaining=3)
-    _, spoken, _ = _turn(minicroft, session, FOLLOW_UP)
+    types, spoken, _ = _turn(minicroft, session, FOLLOW_UP)
+    assert FOLLOW_UP_INTENT in types
     assert spoken, "setup: the skill did not answer"
     assert not any("charmander" in line.lower() for line in spoken)
 
@@ -83,4 +84,6 @@ def test_the_follow_up_works_for_the_session_that_asked(minicroft):
     assert any("pikachu" in line.lower() for line in spoken)
 
     types, spoken, _ = _turn(minicroft, _session("never-asked"), FOLLOW_UP)
+    assert FOLLOW_UP_INTENT in types
+    assert spoken
     assert not any("pikachu" in line.lower() for line in spoken)
