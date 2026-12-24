@@ -1,41 +1,54 @@
-# OVOS Pokémon Battle Assistant
+# Pokepedia
 
-This is an OpenVoiceOS (OVOS) skill for child-friendly voice queries about Pokémon. The skill gets stats, types, moves, and abilities from the public [PokeAPI](https://pokeapi.co), and it gives simple battle predictions based on type advantage. It supports en-US, es-ES, fr-FR, it-IT, and pt-PT.
+<!-- agent-hint
+covers: what the skill does, how to install it, what to say, and its settings
+source: ovos_skill_pokepedia/__init__.py, ovos_skill_pokepedia/api_client.py, ovos_skill_pokepedia/locale/en-US/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-[denix](https://codeberg.org/denix/ovos-skill-pokepedia) wrote the original skill on Codeberg. This fork lives under OpenVoiceOS for ongoing maintenance.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill answers spoken questions about Pokémon in short sentences for children. It tells the type, the moves and the next evolution of a Pokémon. It also compares two Pokémon. The data comes from the public [PokeAPI](https://pokeapi.co).
 
-## Features
-
-- **Get Pokémon info**: "Tell me about [Pokemon Name]"
-- **Get Pokémon moves**: "What moves does [Pokemon Name] have?"
-- **Get Pokémon type**: "What type is [Pokemon Name]?"
-- **Battle comparison**: "Who wins between [Pokemon A] and [Pokemon B]?"
-
-## Entity hints
-
-The skill ships `locale/<lang>/intents/pokemon_a.entity` and `pokemon_b.entity`, each a full list of Pokémon names, for the `{pokemon_a}`/`{pokemon_b}` slots in the battle-comparison intent. These are hints, not a closed list: a Pokémon name not on the list still fills the slot and is looked up against the PokeAPI; listed names simply match with more confidence. `ovos-workshop` (>=9.5.0a1) registers every shipped `.entity` file automatically when the skill's language resources are loaded, so nothing needs to be configured for this.
-
-## Installation
+## Install
 
 ```bash
-pip install ovos-skill-pokepedia
+uv pip install --prerelease=allow ovos-skill-pokepedia
 ```
 
-## Development
+The flag is necessary because the stable release on PyPI does not have the evolution question or the follow-up questions. Run the command in the environment that runs OpenVoiceOS, and restart OpenVoiceOS. The skill needs internet access. It needs no API key.
 
-```bash
-# Install the skill and test dependencies
-pip install -e '.[test]'
+## What to say
 
-# Run the tests
-pytest test/
-```
+| You say | Result | It answers |
+|---|---|---|
+| "tell me about the pokemon pikachu" | Facts | "{pokemon_name} number {pokedex_number} in the Pokedex, is a {types} type Pokemon! It has {attack_desc}! It's very {speed_desc}!" |
+| "what type is the pokemon charizard" | Type | "{pokemon_name} is a {types} type. {explanation}!" |
+| "what moves does pikachu have" | Moves | "{pokemon_name} knows these moves: {moves}!" |
+| "what does pikachu evolve into" | Next evolution | "{pokemon} evolves into {evolution}" |
+| "who wins between pikachu and charizard" | Comparison | "{pokemon_a} is a {type_a} type, while {pokemon_b} is a {type_b} type. The winner would be {winner}!" |
+| "what are its moves" | Moves of the last Pokémon | "{pokemon_name} knows these moves: {moves}!" |
 
-## Related projects
+The skill fills in the words in braces. The evolution answer can also be "the next evolution of {pokemon} is {evolution}". Each en-US sentence for facts has the word "pokemon" or "pokedex". Each en-US sentence for a type has the word "pokemon".
 
-- [OpenVoiceOS/OVOS-workshop](https://github.com/OpenVoiceOS/OVOS-workshop): the skill framework this skill builds on.
-- [OpenVoiceOS](https://github.com/OpenVoiceOS): the org that maintains this fork.
+Sentences in other languages include "quem ganha entre pikachu e charizard" (pt-PT), "qui gagne entre pikachu et dracaufeu" (fr-FR) and "wer gewinnt zwischen pikachu und charizard" (de-DE). Say the English name of a Pokémon. In fr-FR you can also say the French name.
+
+## Settings
+
+The skill has no settings.
+
+## Documentation
+
+| Page | What you get there |
+|---|---|
+| [Voice commands](docs/voice-commands.md) | Intents, follow-up questions, failure answers and languages |
+| [Answers](docs/answers.md) | Name matching, stat words, type sentences and the comparison score |
+| [OpenVoiceOS technical manual](https://openvoiceos.github.io/beta-technical-manual/ecosystem-index/) | The entry for this skill in the repository index |
+
+## Credits
+
+[denix](https://codeberg.org/denix/ovos-skill-pokepedia) wrote the original skill. OpenVoiceOS maintains this fork.
 
 ## License
 
-MIT License
+MIT. See [LICENSE](LICENSE).
