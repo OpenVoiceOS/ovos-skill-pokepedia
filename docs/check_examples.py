@@ -142,7 +142,7 @@ rows = table(VOICE, "| Condition |")
 failures = ["error_no_pokemon", "error_not_found"]
 check(len(rows) == len(failures), "failure table has a different row count")
 for (_, says), name in zip(rows, failures):
-    check(dialog(name) == [quoted(says)], f"{says} differs from {name}.dialog")
+    check(dialog(name) == [says.strip("`")], f"{says} differs from {name}.dialog")
 
 # languages
 join = function(INIT, "_join_for_speech")

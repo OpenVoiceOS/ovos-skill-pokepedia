@@ -36,7 +36,7 @@ The answer gives the Pokédex number, the types, and one phrase each for attack 
 | 60 to 79 | `weak` | "weak attack" |
 | less than 60 | `very_weak` | "very weak attack" |
 
-Speed uses the same files as attack. In en-US the speed sentence thus contains the word "attack", for example "It's very average attack!".
+Speed uses the same files as attack. In en-US the speed sentence thus contains the word "attack", for example "It's very average attack!". See [issue #87](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/issues/87).
 
 ## Type
 
@@ -51,7 +51,7 @@ The answer gives the types, then an explanation. These types have an explanation
 | ice | "strong against Grass types" |
 | fighting | "strong against Normal types" |
 
-The normal type has no phrase. A Pokémon with only the normal type gets "no specific type advantages". For each other type, the locale files have no explanation, and the skill speaks an internal name, for example `strong_against_psychic`.
+The normal type has no phrase. A Pokémon with only the normal type gets "no specific type advantages". For each other type, the locale files have no explanation, and the skill speaks an internal name, for example `strong_against_psychic`. See [issue #87](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/issues/87).
 
 ## Moves
 

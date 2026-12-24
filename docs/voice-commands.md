@@ -45,8 +45,8 @@ In en-US and da-DK, a `pokemon.blacklist` file lists the pronouns that must not 
 
 | Condition | The skill says (en-US) |
 |---|---|
-| The question has no name, and there is no last Pokémon to use | "You didn't tell me which Pokemon you want to know about!" |
-| PokeAPI does not give the Pokémon, or the request fails | "I couldn't find that Pokemon right now. Try again later!" |
+| The question has no name, and there is no last Pokémon to use | `You didn't tell me which Pokemon you want to know about!` |
+| PokeAPI does not give the Pokémon, or the request fails | `I couldn't find that Pokemon right now. Try again later!` |
 
 A comparison needs two names from the `pokemon.voc` file of your language. With fewer than two, the skill says nothing.
 
@@ -78,7 +78,7 @@ The "List word" column shows the word that the skill puts before the last item o
 | ru-RU | "который побеждает, pikachu и charizard" | no | and |
 | sv-SE | "vem vinner mellan pikachu och charizard" | no | and |
 
-A language other than en-US that shows "and" speaks this English word in its lists.
+A language other than en-US that shows "and" speaks this English word in its lists. See [issue #87](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/issues/87).
 
 Say the English name of a Pokémon. The fr-FR vocabulary also has French names, and the skill speaks French names in French. Move names are in English in all languages.
 
