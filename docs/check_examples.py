@@ -85,8 +85,10 @@ def dialog(name, lang="en-US"):
     return lines_of(path) if path.is_file() else []
 
 
-ALL_DIALOG_LINES = {line for path in (LOCALE / "en-US" / "dialog").glob("*.dialog")
-                    for line in lines_of(path)}
+# the dialog file that each intent speaks
+ANSWER = {"get_pokemon_info": "pokemon", "get_pokemon_type": "pokemon_type",
+          "get_pokemon_moves": "moves", "get_pokemon_evolution": "evolution",
+          "battle": "battle"}
 
 
 def quoted(cell):
@@ -117,8 +119,12 @@ for name, example, fallback in rows:
 
 # README examples
 for say, _, answer in table(README, "| You say |"):
-    check(bool(intents_matching("en-US", quoted(say))), f"README: {say} matches no en-US sentence")
-    check(quoted(answer) in ALL_DIALOG_LINES, f"README: {answer} is in no en-US dialog")
+    intents = intents_matching("en-US", quoted(say))
+    check(bool(intents), f"README: {say} matches no en-US sentence")
+    check(any(quoted(answer) in dialog(ANSWER[i]) for i in intents),
+          f"README: {answer} is not the answer to {say}")
+for line in dialog("evolution"):
+    check(f'"{line}"' in README, f"README: the evolution answer {line!r} is missing")
 for sentence, lang in re.findall(r'"([^"]+)" \((\w\w-\w\w)\)', README):
     check("battle" in intents_matching(lang, sentence), f"README: {sentence} is not in {lang}")
 
@@ -131,9 +137,12 @@ check({(r[0], r[2].strip("`")) for r in rows} == slot_free, f"sentences without 
 for lang, sentence, intent in rows:
     check(intent.strip("`") in intents_matching(lang, quoted(sentence)), f"{lang}: {sentence} is not in {intent}")
 
-# failure answers
-for _, says in table(VOICE, "| Condition |"):
-    check(quoted(says) in ALL_DIALOG_LINES, f"{says} is in no en-US dialog")
+# failure answers, in the order of the table rows
+rows = table(VOICE, "| Condition |")
+failures = ["error_no_pokemon", "error_not_found"]
+check(len(rows) == len(failures), "failure table has a different row count")
+for (_, says), name in zip(rows, failures):
+    check(dialog(name) == [quoted(says)], f"{says} differs from {name}.dialog")
 
 # languages
 join = function(INIT, "_join_for_speech")

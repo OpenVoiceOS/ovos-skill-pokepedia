@@ -33,12 +33,13 @@ To test without the network, set `skill.api_client` to a mock after the skill lo
 ## Rules that the tests and workflows enforce
 
 - Each locale with `.intent` files has a `test/end2end/golden_utterances_<lang>.jsonl` (`test_golden_utterances.py`).
-- A golden row must reach its intent, and a negative row must reach no intent of this skill. The share of correct routing checks must be `ovoscope_min_routing_rate` (`pyproject.toml`) or more.
+- A golden row expects its intent, and a negative row expects no intent of this skill (`test_golden_utterances.py`). A wrong route skips its test.
+- The run fails when the routing rate is less than `ovoscope_min_routing_rate` (`pyproject.toml`). The rate is the expected routes reached, divided by the sum of these and all wrong routes.
 - A `.dialog` file name uses only `a-z`, `0-9` and `_` (`test_pokepedia.py`).
 - `locale/` holds no `.value` file (`test_pokepedia.py`).
 - `battle` answers only when the utterance has two names from `pokemon.voc` (`test_battle_closed_set_guard.py`).
-- `locale/en-US/skill.json` exists (`skill-check.yml`).
-- A dependency with a copyleft license fails `license_check.yml`.
+- The locale files pass `ovos-spec-lint` (`skill-check.yml`).
+- `license_check.yml` fails on a license that the checker puts in a copyleft category or in the category Other. The Mozilla Public License and the packages on the gh-automations whitelist pass. A license that the checker cannot read does not fail it.
 
 ## Versions
 

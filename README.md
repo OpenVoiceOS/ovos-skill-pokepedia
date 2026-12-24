@@ -29,7 +29,7 @@ The flag is necessary because the stable release on PyPI does not have the evolu
 | "who wins between pikachu and charizard" | Comparison | "{pokemon_a} is a {type_a} type, while {pokemon_b} is a {type_b} type. The winner would be {winner}!" |
 | "what are its moves" | Moves of the last Pokémon | "{pokemon_name} knows these moves: {moves}!" |
 
-The skill fills in the words in braces. Each en-US sentence for facts has the word "pokemon" or "pokedex". Each en-US sentence for a type has the word "pokemon".
+The skill fills in the words in braces. The evolution answer can also be "the next evolution of {pokemon} is {evolution}". Each en-US sentence for facts has the word "pokemon" or "pokedex". Each en-US sentence for a type has the word "pokemon".
 
 Sentences in other languages include "quem ganha entre pikachu e charizard" (pt-PT), "qui gagne entre pikachu et dracaufeu" (fr-FR) and "wer gewinnt zwischen pikachu und charizard" (de-DE). Say the English name of a Pokémon. In fr-FR you can also say the French name.
 

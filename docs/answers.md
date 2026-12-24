@@ -66,7 +66,7 @@ The answer names the next stage in the evolution chain. When there is more than 
 Each Pokémon gets a score:
 
 1. Add all its base stats.
-2. Compare each of its types with each type of the other Pokémon. Add one type point for a type in the `strong_against` list of the attacker. Subtract one for a type in its `weak_to` list.
+2. Compare each of its types with each type of the other Pokémon. Add one type point for a type in the `strong_against` list of the attacker. If the type is not in that list but is in the `weak_to` list, subtract one.
 3. Add 20 for each type point.
 
 A Pokémon wins when its score is more than 30 above the other score. If not, `{winner}` is "it depends on the moves used".
