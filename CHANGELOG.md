@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.1a2](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/1.9.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/1.9.1a1...1.9.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#88](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/1.9.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/1.9.0a1...1.9.1a1)
@@ -250,6 +258,56 @@
 - Keep non-French Normal type wording intact [\#10](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/10) ([goldyfruit](https://github.com/goldyfruit))
 - Fix ovoscope intent test pipeline [\#6](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/6) ([goldyfruit](https://github.com/goldyfruit))
 - Tighten fr-FR Pokédex wording and names [\#5](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/5) ([goldyfruit](https://github.com/goldyfruit))
+
+## [0.1.4](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.4) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.4a1...0.1.4)
+
+## [0.1.4a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.4a1) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.3...0.1.4a1)
+
+**Merged pull requests:**
+
+- chore: Configure Renovate [\#3](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/3) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.1.3](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.3) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.3a2...0.1.3)
+
+## [0.1.3a2](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.3a2) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.3a1...0.1.3a2)
+
+## [0.1.3a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.3a1) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.2...0.1.3a1)
+
+**Merged pull requests:**
+
+- Merge pull request \#2 from OpenVoiceOS/release-0.1.2a1 [\#8](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/8) ([denics](https://github.com/denics))
+- Release 0.1.2a1 [\#2](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/2) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.1.2](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.2) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.2a2...0.1.2)
+
+## [0.1.2a2](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.2a2) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/0.1.2a1...0.1.2a2)
+
+**Merged pull requests:**
+
+- Release 0.1.2a2 [\#7](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/7) ([github-actions[bot]](https://github.com/apps/github-actions))
+- ci: fix test extra, license metadata, scope build-tests/coverage to unit tests [\#4](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/4) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.1.2a1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/tree/0.1.2a1) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/compare/20df1eae1dbbd867f472ab31090f6119eec3b9b9...0.1.2a1)
+
+**Merged pull requests:**
+
+- feat: add pt-PT \(Portuguese-Portugal\) locale support [\#1](https://github.com/OpenVoiceOS/ovos-skill-pokepedia/pull/1) ([JarbasAl](https://github.com/JarbasAl))
 
 
 
